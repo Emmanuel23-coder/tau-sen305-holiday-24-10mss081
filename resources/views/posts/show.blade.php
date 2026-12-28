@@ -15,18 +15,39 @@
 
         <hr class="my-4">
 
-        <h5>Comments ({{ $post->comments->count() }})</h5>
+     <h5>Comments ({{ $post->comments->count() }})</h5>
 
-        @forelse ($post->comments as $comment)
-            <div class="card mb-2">
-                <div class="card-body">
-                    <strong>{{ $comment->user->name }}</strong>
-                    <span class="text-muted small">{{ $comment->created_at->diffForHumans() }}</span>
-                    <p class="mb-0">{{ $comment->body }}</p>
-                </div>
-            </div>
-        @empty
-            <p class="text-muted">No comments yet.</p>
-        @endforelse
+@auth
+    <form method="POST" action="{{ route('comments.store', $post) }}" class="mb-3">
+        @csrf
+        <textarea name="body" class="form-control mb-2" placeholder="Write your comment..." required>{{ old('body') }}</textarea>
+        @error('body')
+            <div class="text-danger small mb-2">{{ $message }}</div>
+        @enderror
+        <button class="btn btn-primary btn-sm">Post Comment</button>
+    </form>
+@else
+    <p><a href="{{ route('login') }}">Log in</a> to comment.</p>
+@endauth
+
+@forelse ($post->comments as $comment)
+    <div class="card mb-2">
+        <div class="card-body">
+            <strong>{{ $comment->user->name }}</strong>
+            <span class="text-muted small">{{ $comment->created_at->diffForHumans() }}</span>
+            <p class="mb-1">{{ $comment->body }}</p>
+
+            @can('delete', $comment)
+                <form method="POST" action="{{ route('comments.destroy', $comment) }}" onsubmit="return confirm('Delete this comment?')">
+                    @csrf
+                    @method('DELETE')
+                    <button class="btn btn-sm btn-link text-danger p-0">Delete</button>
+                </form>
+            @endcan
+        </div>
+    </div>
+@empty
+    <p class="text-muted">No comments yet.</p>
+@endforelse
     </div>
 @endsection
