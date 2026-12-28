@@ -2,25 +2,35 @@
 
 @section('content')
     <div class="d-flex justify-content-between mb-3">
-        <h3>My Posts</h3>
-        <a href="{{ route('my.posts.create') }}" class="btn btn-primary">New Post</a>
+        <h3 class="fw-bold">Dashboard</h3>
+        <a href="{{ route('my.posts.create') }}" class="btn btn-primary">+ Create Post</a>
     </div>
 
-    <div class="table-responsive">
-        <table class="table bg-white align-middle">
-            <tr><th>Title</th><th>Category</th><th>Status</th><th>Actions</th></tr>
+    <div class="row g-3 mb-4">
+        @foreach ($stats as $label => $value)
+            <div class="col-6 col-md-3">
+                <div class="card card-body"><span class="text-muted small">{{ $label }}</span><h3 class="mb-0">{{ $value }}</h3></div>
+            </div>
+        @endforeach
+    </div>
+
+    <div class="card table-responsive mb-3">
+        <table class="table align-middle mb-0">
+            <tr><th>Title</th><th>Status</th><th>Comments</th><th>Actions</th></tr>
             @forelse ($posts as $post)
                 <tr>
-                    <td>{{ $post->title }}</td>
-                    <td>{{ $post->category->name }}</td>
-                    <td>{{ ucfirst($post->status) }}</td>
-                    <td class="d-flex gap-2">
-                        <a href="{{ route('my.posts.edit', $post) }}" class="btn btn-sm btn-outline-primary">Edit</a>
-                        <form method="POST" action="{{ route('my.posts.destroy', $post) }}" onsubmit="return confirm('Delete this post?')">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-sm btn-outline-danger">Delete</button>
-                        </form>
+                    <td>{{ $post->title }}<div class="small text-muted">{{ $post->category->name }}</div></td>
+                    <td><span class="badge {{ $post->status === 'published' ? 'text-bg-success' : 'text-bg-warning' }}">{{ ucfirst($post->status) }}</span></td>
+                    <td>{{ $post->comments_count }}</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a href="{{ route('my.posts.edit', $post) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <form method="POST" action="{{ route('my.posts.destroy', $post) }}" onsubmit="return confirm('Delete this post?')">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             @empty

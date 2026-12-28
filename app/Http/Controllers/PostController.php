@@ -11,11 +11,18 @@ use Illuminate\Support\Str;
 
 class PostController extends Controller
 {
-    public function index(Request $request)
+      public function index(Request $request)
     {
-        $posts = $request->user()->posts()->with('category')->latest()->paginate(10);
+        $user = $request->user();
+        $posts = $user->posts()->with('category')->withCount('comments')->latest()->paginate(10);
+        $stats = [
+            'My Posts' => $user->posts()->count(),
+            'Published' => $user->posts()->where('status', 'published')->count(),
+            'Drafts' => $user->posts()->where('status', 'draft')->count(),
+            'Comments' => \App\Models\Comment::whereHas('post', fn ($q) => $q->where('user_id', $user->id))->count(),
+        ];
 
-        return view('posts.index', compact('posts'));
+        return view('posts.index', compact('posts', 'stats'));
     }
 
     public function create()

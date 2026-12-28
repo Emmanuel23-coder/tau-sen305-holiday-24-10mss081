@@ -1,9 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="text-center py-4">
+    <div class="hero text-center p-5 mb-4">
         <h1 class="fw-bold">Welcome to <span class="text-primary">Blogify</span></h1>
-        <form action="{{ route('home') }}" class="d-flex gap-2 mx-auto mt-3" style="max-width: 500px">
+        <p class="text-muted">Discover stories, ideas and insights from our community.</p>
+        <form action="{{ route('home') }}" class="d-flex gap-2 mx-auto" style="max-width: 500px">
             <input type="hidden" name="category" value="{{ $category }}">
             <input name="search" value="{{ $search }}" class="form-control" placeholder="Search posts...">
             <button class="btn btn-primary">Search</button>
@@ -18,22 +19,25 @@
         @endforeach
     </div>
 
+    <h5 class="fw-bold mb-3">Latest Posts</h5>
     <div class="row g-4 mb-4">
         @forelse ($posts as $post)
             <div class="col-md-6 col-lg-4">
                 <div class="card h-100 shadow-sm">
+                    <div class="cover c{{ $post->category_id % 4 }}">{{ substr($post->category->name, 0, 1) }}</div>
                     <div class="card-body">
                         <span class="badge text-bg-primary">{{ $post->category->name }}</span>
-<h5 class="card-title mt-2"><a href="{{ route('posts.show', $post) }}" class="text-decoration-none text-dark">{{ $post->title }}</a></h5>                        <p class="card-text text-muted">{{ Str::limit($post->body, 100) }}</p>
+                        <h5 class="mt-2"><a href="{{ route('posts.show', $post) }}" class="text-decoration-none text-dark">{{ $post->title }}</a></h5>
+                        <p class="text-muted small mb-0">{{ Str::limit($post->body, 100) }}</p>
                     </div>
                     <div class="card-footer bg-white small d-flex justify-content-between">
-                        <span>{{ $post->user->name }}</span>
-                        <span>{{ $post->published_at->format('M d, Y') }}</span>
+                        <strong>{{ $post->user->name }}</strong>
+                        <span class="text-muted">{{ $post->published_at->format('M d, Y') }}</span>
                     </div>
                 </div>
             </div>
         @empty
-            <p class="text-center text-muted">No posts found.</p>
+            <p class="text-muted">No posts found.</p>
         @endforelse
     </div>
 

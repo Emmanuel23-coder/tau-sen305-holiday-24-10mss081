@@ -27,12 +27,15 @@ class HomeController extends Controller
 
         return view('home', compact('posts', 'categories', 'search', 'category'));
     }
-        public function show(Post $post)
+    public function show(Post $post)
     {
         abort_unless($post->status === 'published', 404);
 
-        $post->load(['user', 'category', 'comments' => fn ($query) => $query->with('user')->latest()]);
+        $post->load(['user', 'category', 'comments' => fn ($q) => $q->with('user')->latest()]);
+        $categories = Category::withCount(['posts' => fn ($q) => $q->published()])->orderBy('name')->get();
+        $related = Post::published()->where('category_id', $post->category_id)
+            ->whereKeyNot($post->id)->latest('published_at')->take(3)->get();
 
-        return view('posts.show', compact('post'));
+        return view('posts.show', compact('post', 'categories', 'related'));
     }
 }
