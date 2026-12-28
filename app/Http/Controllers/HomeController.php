@@ -27,4 +27,12 @@ class HomeController extends Controller
 
         return view('home', compact('posts', 'categories', 'search', 'category'));
     }
+        public function show(Post $post)
+    {
+        abort_unless($post->status === 'published', 404);
+
+        $post->load(['user', 'category', 'comments' => fn ($query) => $query->with('user')->latest()]);
+
+        return view('posts.show', compact('post'));
+    }
 }

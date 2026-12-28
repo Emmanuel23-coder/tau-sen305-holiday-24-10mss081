@@ -24,8 +24,7 @@
                 <div class="card h-100 shadow-sm">
                     <div class="card-body">
                         <span class="badge text-bg-primary">{{ $post->category->name }}</span>
-                        <h5 class="card-title mt-2">{{ $post->title }}</h5>
-                        <p class="card-text text-muted">{{ Str::limit($post->body, 100) }}</p>
+<h5 class="card-title mt-2"><a href="{{ route('posts.show', $post) }}" class="text-decoration-none text-dark">{{ $post->title }}</a></h5>                        <p class="card-text text-muted">{{ Str::limit($post->body, 100) }}</p>
                     </div>
                     <div class="card-footer bg-white small d-flex justify-content-between">
                         <span>{{ $post->user->name }}</span>
