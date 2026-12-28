@@ -12,6 +12,7 @@
             <a class="navbar-brand fw-bold text-primary" href="{{ route('home') }}">Blogify</a>
       <div class="d-flex gap-2 align-items-center">
     @auth
+    <a href="{{ route('my.posts.index') }}" class="btn btn-sm btn-link">My Posts</a>
         <span>{{ auth()->user()->name }}</span>
         <form method="POST" action="{{ route('logout') }}">
             @csrf

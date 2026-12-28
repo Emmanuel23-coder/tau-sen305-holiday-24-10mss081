@@ -3,6 +3,8 @@
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PostController;
+
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/posts/{post:slug}', [HomeController::class, 'show'])->name('posts.show');
@@ -14,3 +16,6 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::middleware('auth')->prefix('my')->name('my.')->group(function () {
+    Route::resource('posts', PostController::class)->except('show');
+});
