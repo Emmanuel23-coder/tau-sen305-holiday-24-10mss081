@@ -10,6 +10,18 @@
     <nav class="navbar bg-white border-bottom">
         <div class="container">
             <a class="navbar-brand fw-bold text-primary" href="{{ route('home') }}">Blogify</a>
+      <div class="d-flex gap-2 align-items-center">
+    @auth
+        <span>{{ auth()->user()->name }}</span>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button class="btn btn-sm btn-outline-secondary">Logout</button>
+        </form>
+    @else
+        <a href="{{ route('login') }}" class="btn btn-sm btn-outline-primary">Login</a>
+        <a href="{{ route('register') }}" class="btn btn-sm btn-primary">Register</a>
+    @endauth
+</div>
         </div>
     </nav>
 
