@@ -27,7 +27,7 @@ class HomeController extends Controller
 
         return view('home', compact('posts', 'categories', 'search', 'category'));
     }
-    public function show(Post $post)
+       public function show(Post $post)
     {
         abort_unless($post->status === 'published', 404);
 

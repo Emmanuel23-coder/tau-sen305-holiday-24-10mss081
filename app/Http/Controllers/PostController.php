@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 class PostController extends Controller
 {
-      public function index(Request $request)
+     public function index(Request $request)
     {
         $user = $request->user();
         $posts = $user->posts()->with('category')->withCount('comments')->latest()->paginate(10);
