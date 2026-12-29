@@ -20,6 +20,7 @@ class PostRequest extends FormRequest
             'category_id' => ['required', 'exists:categories,id'],
             'body' => ['required', 'string', 'min:10'],
             'status' => ['required', 'in:draft,published'],
+                        'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }

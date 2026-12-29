@@ -8,8 +8,9 @@
         <span class="badge text-bg-primary">{{ $post->category->name }}</span>
         <h1 class="fw-bold mt-2">{{ $post->title }}</h1>
         <p class="text-muted small">By {{ $post->user->name }} &bull; {{ $post->published_at->format('M d, Y') }}</p>
-        <div class="cover c{{ $post->category_id % 4 }} rounded-3 mb-3">{{ $post->category->name }}</div>
-        <div>{!! nl2br(e($post->body)) !!}</div>
+@if ($post->image)
+    <img src="{{ $post->image_url }}" alt="{{ $post->title }}" class="w-100 object-fit-cover rounded-3 mb-3" style="height: 360px">
+@endif        <div>{!! nl2br(e($post->body)) !!}</div>
         <hr class="my-4">
 
         <h5>Comments ({{ $post->comments->count() }})</h5>

@@ -4,14 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PostRequest;
 use App\Models\Category;
+use App\Models\Comment;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PostController extends Controller
 {
-     public function index(Request $request)
+    public function index(Request $request)
     {
         $user = $request->user();
         $posts = $user->posts()->with('category')->withCount('comments')->latest()->paginate(10);
@@ -19,7 +21,7 @@ class PostController extends Controller
             'My Posts' => $user->posts()->count(),
             'Published' => $user->posts()->where('status', 'published')->count(),
             'Drafts' => $user->posts()->where('status', 'draft')->count(),
-            'Comments' => \App\Models\Comment::whereHas('post', fn ($q) => $q->where('user_id', $user->id))->count(),
+            'Comments' => Comment::whereHas('post', fn ($q) => $q->where('user_id', $user->id))->count(),
         ];
 
         return view('posts.index', compact('posts', 'stats'));
@@ -35,6 +37,10 @@ class PostController extends Controller
         $data = $request->validated();
         $data['slug'] = Str::slug($data['title']) . '-' . Str::lower(Str::random(6));
         $data['published_at'] = $data['status'] === 'published' ? now() : null;
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
 
         $request->user()->posts()->create($data);
 
@@ -52,6 +58,13 @@ class PostController extends Controller
     {
         $data = $request->validated();
         $data['published_at'] = $data['status'] === 'published' ? ($post->published_at ?? now()) : null;
+
+        if ($request->hasFile('image')) {
+            if ($post->image) {
+                Storage::disk('public')->delete($post->image);
+            }
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
 
         $post->update($data);
 

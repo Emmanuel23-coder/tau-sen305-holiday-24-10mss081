@@ -11,8 +11,7 @@
         </form>
     </div>
 
-    <div class="d-flex flex-wrap gap-2 mb-4">
-        <a href="{{ route('home') }}" class="btn btn-sm {{ $category ? 'btn-outline-primary' : 'btn-primary' }}">All</a>
+<div id="categories" class="d-flex flex-wrap gap-2 mb-4">        <a href="{{ route('home') }}" class="btn btn-sm {{ $category ? 'btn-outline-primary' : 'btn-primary' }}">All</a>
         @foreach ($categories as $item)
             <a href="{{ route('home', ['category' => $item->slug, 'search' => $search]) }}"
                class="btn btn-sm {{ $category === $item->slug ? 'btn-primary' : 'btn-outline-primary' }}">{{ $item->name }}</a>
@@ -24,8 +23,11 @@
         @forelse ($posts as $post)
             <div class="col-md-6 col-lg-4">
                 <div class="card h-100 shadow-sm">
-                    <div class="cover c{{ $post->category_id % 4 }}">{{ substr($post->category->name, 0, 1) }}</div>
-                    <div class="card-body">
+@if ($post->image)
+    <img src="{{ $post->image_url }}" alt="{{ $post->title }}" class="w-100 object-fit-cover" style="height: 180px">
+@else
+    <div class="cover c{{ $post->category_id % 4 }}">{{ substr($post->category->name, 0, 1) }}</div>
+@endif                    <div class="card-body">
                         <span class="badge text-bg-primary">{{ $post->category->name }}</span>
                         <h5 class="mt-2"><a href="{{ route('posts.show', $post) }}" class="text-decoration-none text-dark">{{ $post->title }}</a></h5>
                         <p class="text-muted small mb-0">{{ Str::limit($post->body, 100) }}</p>

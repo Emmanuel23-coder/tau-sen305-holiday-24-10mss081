@@ -1,6 +1,15 @@
 @extends('layouts.app')
 
 @section('content')
+<div class="row g-4">
+    <aside class="col-md-3 col-lg-2">
+        <div class="card card-body p-2">
+            <a href="{{ route('my.posts.index') }}" class="btn btn-primary text-start mb-1"><i class="bi bi-grid me-2"></i>Dashboard</a>
+            <a href="{{ route('my.posts.create') }}" class="btn btn-light text-start mb-1"><i class="bi bi-plus-square me-2"></i>Create Post</a>
+            <a href="{{ route('home') }}" class="btn btn-light text-start"><i class="bi bi-house me-2"></i>View Blog</a>
+        </div>
+    </aside>
+    <div class="col-md-9 col-lg-10">
     <div class="d-flex justify-content-between mb-3">
         <h3 class="fw-bold">Dashboard</h3>
         <a href="{{ route('my.posts.create') }}" class="btn btn-primary">+ Create Post</a>
@@ -40,4 +49,6 @@
     </div>
 
     {{ $posts->links('pagination::bootstrap-5') }}
+        </div>
+</div>
 @endsection

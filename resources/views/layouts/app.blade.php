@@ -18,12 +18,15 @@
         .c1 { background: linear-gradient(135deg, #0d9488, #5eead4); }
         .c2 { background: linear-gradient(135deg, #d97706, #fcd34d); }
         .c3 { background: linear-gradient(135deg, #db2777, #f9a8d4); }
+        .pagination { --bs-pagination-active-bg: #4f46e5; --bs-pagination-active-border-color: #4f46e5; --bs-pagination-color: #4f46e5; }
     </style>
 </head>
 <body>
     <nav class="navbar bg-white border-bottom">
         <div class="container gap-2">
             <a class="navbar-brand fw-bold text-primary" href="{{ route('home') }}">Blogify</a>
+            <a href="{{ route('home') }}" class="btn btn-sm btn-link text-decoration-none {{ request()->routeIs('home') ? 'fw-bold' : 'text-dark' }}">Home</a>
+<a href="{{ route('home') }}#categories" class="btn btn-sm btn-link text-decoration-none text-dark">Categories</a>
             <form action="{{ route('home') }}" class="d-none d-md-block">
                 <input name="search" class="form-control form-control-sm" placeholder="Search posts...">
             </form>
@@ -49,5 +52,8 @@
         @endif
         @yield('content')
     </main>
+    <footer class="border-top bg-white py-3 text-center small text-muted">
+    &copy; {{ date('Y') }} Blogify. All rights reserved.
+</footer>
 </body>
 </html>

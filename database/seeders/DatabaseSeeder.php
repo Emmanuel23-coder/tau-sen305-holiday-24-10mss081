@@ -8,14 +8,15 @@ use App\Models\Post;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
+use Illuminate\Http\File;
+use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
         $users = collect([
-            'Test User' => 'test@example.com',
-            'Amina Bello' => 'amina@example.com',
+            'Tobi Adeyinka' => 'test@example.com',            'Amina Bello' => 'amina@example.com',
             'Daniel Okafor' => 'daniel@example.com',
             'Grace Adewale' => 'grace@example.com',
         ])->map(fn ($email, $name) => User::factory()->create(compact('name', 'email')))->values();
@@ -57,7 +58,7 @@ class DatabaseSeeder extends Seeder
                     'title' => $title,
                     'slug' => Str::slug($title),
                     'body' => $body,
-                ]);
+                    'image' => Storage::disk('public')->putFile('posts', new File(database_path('seeders/images/' . Str::slug($categoryName) . (array_key_first($posts) === $title ? '' : '-2') . '.jpg'))),                ]);
             }
         }
 
