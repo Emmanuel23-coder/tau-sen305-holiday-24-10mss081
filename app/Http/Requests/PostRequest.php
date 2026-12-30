@@ -15,12 +15,14 @@ class PostRequest extends FormRequest
 
     public function rules(): array
     {
+        $need = $this->isMethod('patch') ? 'sometimes' : 'bail';
+
         return [
-            'title' => ['required', 'string', 'max:200'],
-            'category_id' => ['required', 'exists:categories,id'],
-            'body' => ['required', 'string', 'min:10'],
-            'status' => ['required', 'in:draft,published'],
-                        'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'title' => [$need, 'required', 'string', 'max:200'],
+            'category_id' => [$need, 'required', 'exists:categories,id'],
+            'body' => [$need, 'required', 'string', 'min:10'],
+            'status' => [$need, 'required', 'in:draft,published'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }
